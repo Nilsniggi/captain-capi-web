@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Captain Capi – Die Lern-App</title>
+<meta name="description" content="Captain Capi ist die Lern-App für Schülerinnen und Schüler: Lernpfad, Karteikarten, Prüfungsplan und Coins. Trag dich in die Warteliste ein und erfahre als Erste:r, wenn die App im App Store ist.">
+<meta property="og:title" content="Captain Capi – Die Lern-App">
+<meta property="og:description" content="Bald im App Store. Trag dich in die Warteliste ein!">
+<meta property="og:image" content="img/capi.jpg">
+<link rel="icon" href="img/capi.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:#1e88e5;--deep:#145ea8;--sun:#ff9a1f;--bg:light-dark(#ffffff,#0b1a2b);--ink:light-dark(#10243a,#eef5fc);--mute:light-dark(#4d6378,#a9bccf);--card:light-dark(#eef6fe,#12273e)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+nav b{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}
+nav b img{width:38px;height:38px;border-radius:50%}
+nav a.cta{background:#fff;color:var(--deep);text-decoration:none;font-weight:800;padding:10px 18px;border-radius:999px;font-size:15px}
+.hero{background:linear-gradient(180deg,var(--sea),var(--deep));color:#fff;position:relative;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:24px 0 0}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.04;font-weight:900;margin:8px 0 14px}
+.lead{font-size:19px;max-width:30em;opacity:.95;margin:0 0 22px}
+.pill{display:inline-block;background:var(--sun);color:#3a2100;font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px}
+.mascot{position:relative;align-self:end}
+.mascot img{width:min(100%,440px);margin:0 auto;border-radius:50% 50% 0 0;box-shadow:0 -10px 0 8px rgba(255,255,255,.12)}
+.waves{display:block;width:100%;height:70px;margin-top:-1px}
+.box{background:#fff;color:#10243a;border-radius:22px;padding:20px;box-shadow:0 14px 40px rgba(5,40,80,.35);max-width:520px;margin-bottom:40px}
+.box h2{font-size:21px;margin:0 0 4px;font-weight:900}
+.box p{margin:0 0 12px;color:#4d6378;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.box input[type=email]{flex:1 1 220px;font:inherit;font-size:16px;padding:12px 14px;border:2px solid #cfe1f3;border-radius:14px;min-height:48px}
+.box input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.box button{font:inherit;font-weight:900;background:var(--sun);color:#3a2100;border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer}
+.box label{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#4d6378;margin-top:10px}
+.box label input{width:20px;height:20px;margin-top:2px;flex:none}
+.note{font-size:13px;color:#4d6378;margin-top:8px}
+.ok{font-weight:800;color:#145ea8}
+section.feat{padding:clamp(36px,6vw,80px) 0}
+section.feat h2{font-size:clamp(30px,4.5vw,44px);line-height:1.08;font-weight:900;margin:0 0 8px}
+section.feat>.wrap>p{color:var(--mute);max-width:36em;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cards figure{margin:0;background:var(--card);border-radius:22px;padding:14px 14px 18px}
+.cards img{border-radius:16px;aspect-ratio:1206/2000;object-fit:cover;object-position:top;width:100%}
+.cards figcaption{margin-top:12px}
+.cards b{display:block;font-weight:900;font-size:18px}
+.cards span{color:var(--mute);font-size:15px}
+.steps{background:var(--sun);color:#2c1900}
+.steps .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:clamp(32px,5vw,56px)}
+.steps strong{display:block;font-size:clamp(30px,4vw,40px);font-weight:900;line-height:1}
+.steps p{margin:6px 0 0;font-weight:700}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+details{max-width:46em}
+details summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;display:flex;align-items:center}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}.mascot img{width:min(70%,300px)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.steps .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav><b><img src="img/capi.jpg" alt="">Captain Capi</b><a class="cta" href="#liste">Zur Warteliste</a></nav>
+    <div class="grid">
+      <div>
+        <span class="pill">Bald im App Store</span>
+        <h1>Captain Capi – Die Lern-App</h1>
+        <p class="lead">Lernen mit Spaß: Capi macht dir einen Lernplan für die nächste Schularbeit, fragt dich mit Karteikarten ab und belohnt dich mit Coins.</p>
+        <div class="box" id="liste">
+          <h2>Komm auf die Warteliste</h2>
+          <p>Wir schreiben dir eine E-Mail, sobald die App da ist. Sonst nichts.</p>
+          <div id="form"></div>
+        </div>
+      </div>
+      <div class="mascot"><img src="img/capi.jpg" alt="Captain Capi, ein Wasserschwein mit Kapitänsmütze"></div>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--bg)" d="M0 40 C 180 0 360 0 540 30 S 900 70 1080 35 S 1320 5 1440 30 V70 H0Z"/></svg>
+</header>
+
+<section class="feat">
+  <div class="wrap">
+    <h2>Alles, was du zum Lernen brauchst</h2>
+    <p>Echte Bilder aus der App, so wie sie bald auf deinem iPhone aussieht.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <div><strong>5 Minuten</strong><p>reichen am Tag, damit deine Serie wächst.</p></div>
+    <div><strong>Schularbeit</strong><p>eintragen, und Capi plant die Tage bis dahin.</p></div>
+    <div><strong>Gratis</strong><p>lernen und Coins sammeln.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Captain Capi</span>
+    <span><a href="https://www.tiktok.com/@captain_capi_app">TikTok</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#impressum">Impressum</a></span>
+  </div>
+  <div class="wrap" style="display:block;margin-top:18px">
+    <details id="datenschutz"><summary>Datenschutz</summary>
+      <p>Wenn du dich einträgst, speichern wir nur deine E-Mail-Adresse. Wir nutzen sie ausschließlich, um dir einmal Bescheid zu geben, wenn Captain Capi im App Store erscheint. Danach löschen wir die Liste. Das Formular wird von Tally (Tally BV, Belgien, EU) betrieben. Du kannst dich jederzeit austragen: Schreib uns einfach eine E-Mail, dann löschen wir deine Adresse.</p>
+      <p>Wenn du jünger als 14 bist, frag bitte vorher deine Eltern.</p>
+    </details>
+    <details id="impressum"><summary>Impressum</summary>
+      <p>Angaben gemäß § 5 ECG und § 25 MedienG:<br>Name: ________<br>Adresse: ________<br>E-Mail: ________</p>
+    </details>
+  </div>
+</footer>
+
+<script>
+{
+  // Tally-Formular-ID hier eintragen, z. B. 'wMDxQr'. Leer = Vorschau ohne Absenden.
+  const TALLY = '6DdEQo';
+  const cards = [
+    ['lernpfad', 'Lernpfad', 'Schritt für Schritt durch jedes Fach, wie auf einer Seekarte.'],
+    ['pruefungsplan', 'Prüfungsplan', 'Schularbeiten eintragen und den Countdown im Blick haben.'],
+    ['heute-karte', 'Heute-Karte', 'Capi sagt dir, was heute dran ist.'],
+    ['karten', 'Karteikarten', 'Eigene Decks anlegen oder mit einem Beispiel starten.']
+  ];
+  document.getElementById('cards').innerHTML = cards.map(([f, t, d]) =>
+    `<figure><img src="img/${f}.jpg" alt="Bildschirm ${t} aus der App" loading="lazy"><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('');
+
+  const slot = document.getElementById('form');
+  if (TALLY) {
+    slot.innerHTML = `<iframe data-tally-src="https://tally.so/embed/${TALLY}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="200" frameborder="0" title="Warteliste Captain Capi"></iframe>`;
+    const s = document.createElement('script');
+    s.src = 'https://tally.so/widgets/embed.js';
+    s.onload = () => window.Tally && Tally.loadEmbeds();
+    document.body.appendChild(s);
+  } else {
+    slot.innerHTML = `<form id="f"><div class="row"><input type="email" id="mail" required placeholder="deine@email.at" autocomplete="email" aria-label="E-Mail-Adresse"><button>Eintragen</button></div>
+      <label><input type="checkbox" id="ok" required> Ich bin mindestens 14 oder meine Eltern sind einverstanden.</label>
+      <div class="note" id="msg">Vorschau: Das Formular wird gerade eingerichtet.</div></form>`;
+    document.getElementById('f').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('msg').textContent = 'Vorschau: Hier wird noch nichts gespeichert.';
+    });
+  }
+}
+</script>
+</body>
+</html>
