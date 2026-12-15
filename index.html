@@ -9,9 +9,9 @@
 <meta property="og:description" content="Bald im App Store. Trag dich in die Warteliste ein!">
 <meta property="og:image" content="img/capi.jpg">
 <link rel="icon" href="img/capi.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Nunito';font-style:normal;font-weight:600 900;font-display:swap;src:url(fonts/nunito-latin.woff2) format('woff2')}
 :root{color-scheme:light dark;--sea:#1e88e5;--deep:#145ea8;--sun:#ff9a1f;--bg:light-dark(#ffffff,#0b1a2b);--ink:light-dark(#10243a,#eef5fc);--mute:light-dark(#4d6378,#a9bccf);--card:light-dark(#eef6fe,#12273e)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -76,6 +76,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;
           <h2>Komm auf die Warteliste</h2>
           <p>Wir schreiben dir eine E-Mail, sobald die App da ist. Sonst nichts.</p>
           <div id="form"></div>
+          <p class="note">Mit dem Eintragen bist du einverstanden, dass wir deine E-Mail-Adresse speichern und dir eine E-Mail schicken, wenn die App erscheint. Du kannst das jederzeit widerrufen. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
         </div>
       </div>
       <div class="mascot"><img src="img/capi.jpg" alt="Captain Capi, ein Wasserschwein mit Kapitänsmütze"></div>
@@ -107,8 +108,11 @@ details summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;
   </div>
   <div class="wrap" style="display:block;margin-top:18px">
     <details id="datenschutz"><summary>Datenschutz</summary>
-      <p>Verantwortlich: Nils Niggemann (siehe Impressum). Wenn du dich einträgst, speichern wir nur deine E-Mail-Adresse. Wir nutzen sie ausschließlich, um dir einmal Bescheid zu geben, wenn Captain Capi im App Store erscheint. Danach löschen wir die Liste. Das Formular wird von Tally (Tally BV, Belgien, EU) betrieben. Du kannst dich jederzeit austragen: Schreib einfach eine E-Mail an niggemann.nils@icloud.com, dann löschen wir deine Adresse.</p>
-      <p>Wenn du jünger als 14 bist, frag bitte vorher deine Eltern.</p>
+      <p><strong>Verantwortlich</strong><br>Nils Niggemann, Lindenweg 7, 6372 Oberndorf in Tirol, Österreich, E-Mail: niggemann.nils@icloud.com</p>
+      <p><strong>Warteliste</strong><br>Wenn du dich einträgst, speichern wir nur deine E-Mail-Adresse. Wir nutzen sie ausschließlich, um dir Bescheid zu geben, wenn Captain Capi im App Store erscheint. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Nach dem Start der App löschen wir die Liste, spätestens aber nach 12 Monaten. Wenn du jünger als 14 bist, frag bitte vorher deine Eltern.</p>
+      <p><strong>Formular</strong><br>Das Formular wird von Tally betrieben (Tally BV, Belgien, EU). Tally verarbeitet deine Eingaben in unserem Auftrag.</p>
+      <p><strong>Hosting</strong><br>Diese Seite liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch nötige Daten wie deine IP-Adresse, damit die Seite ausgeliefert werden kann und sicher bleibt (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Die Schrift ist direkt auf dieser Seite gespeichert, es werden keine Daten an Google übertragen. Wir setzen keine Tracking-Cookies und keine Analyse-Tools ein.</p>
+      <p><strong>Deine Rechte</strong><br>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Deine Einwilligung kannst du jederzeit widerrufen, ohne dass die Verarbeitung bis dahin unrechtmäßig wird. Schreib dazu einfach eine E-Mail an niggemann.nils@icloud.com. Du kannst dich außerdem bei der österreichischen Datenschutzbehörde beschweren (<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
     </details>
     <details id="impressum"><summary>Impressum</summary>
       <p>Angaben gemäß § 5 ECG und § 25 MedienG:<br>Nils Niggemann<br>Lindenweg 7<br>6372 Oberndorf in Tirol<br>Österreich<br>E-Mail: niggemann.nils@icloud.com</p>
@@ -117,6 +121,8 @@ details summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;
 </footer>
 
 <script>
+function openHash(){const d=location.hash&&document.querySelector('details'+location.hash);if(d)d.open=true}
+addEventListener('hashchange',openHash);openHash();
 {
   // Tally-Formular-ID hier eintragen, z. B. 'wMDxQr'. Leer = Vorschau ohne Absenden.
   const TALLY = '6DdEQo';
